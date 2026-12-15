@@ -1,0 +1,22 @@
+Variable,Distribution,Parameters,KS Stat,KS p-val,Chi2 Stat,Chi2 p-val,AIC
+Interarrival (train),expon,scale=13.766,0.065,0.0003,23.04,0.0106,7572.3
+Interarrival (train),gamma,"a=0.844, scale=16.315",0.0403,0.0653,21.97,0.009,7553.3
+Interarrival (train),weibull_min,"c=0.875, scale=12.805",0.0347,0.1566,20.78,0.0137,7538.2
+Registration Service,expon,scale=2.980,0.2196,0.0,389.15,0.0,4374.5
+Registration Service,gamma,"a=2.878, scale=1.036",0.0274,0.4041,18.06,0.0345,3883.5
+Registration Service,lognorm,"s=0.645, scale=2.480",0.0442,0.0327,29.89,0.0005,3951.4
+Triage Service,expon,scale=4.440,0.3075,0.0,788.67,0.0,5207.6
+Triage Service,gamma,"a=5.127, scale=0.866",0.039,0.0806,29.03,0.0006,4234.5
+Triage Service,lognorm,"s=0.447, scale=4.015",0.0131,0.993,9.13,0.4251,4192.5
+Consult (Level 1),expon,scale=22.389,0.3432,0.0,155.6,0.0,1292.1
+Consult (Level 1),gamma,"a=6.533, scale=3.427",0.0618,0.5653,5.17,0.8195,1114.3
+Consult (Level 1),lognorm,"s=0.398, scale=20.699",0.0375,0.974,3.83,0.9222,1112.1
+Consult (Level 2),expon,scale=15.124,0.327,0.0,340.92,0.0,3064.2
+Consult (Level 2),gamma,"a=5.820, scale=2.599",0.0406,0.4921,6.3,0.7097,2636.5
+Consult (Level 2),lognorm,"s=0.418, scale=13.845",0.023,0.978,3.31,0.9508,2620.4
+Consult (Level 3),expon,scale=8.615,0.377,0.0,603.6,0.0,3004.1
+Consult (Level 3),gamma,"a=8.765, scale=0.983",0.0361,0.5526,15.19,0.0859,2334.4
+Consult (Level 3),lognorm,"s=0.342, scale=8.128",0.0278,0.8443,14.64,0.1014,2329.2
+Diagnostic Service,expon,scale=18.483,0.2468,0.0,239.3,0.0,3762.2
+Diagnostic Service,gamma,"a=3.566, scale=5.182",0.0327,0.6726,12.02,0.2121,3459.8
+Diagnostic Service,lognorm,"s=0.575, scale=15.961",0.0569,0.0858,23.11,0.006,3494.7

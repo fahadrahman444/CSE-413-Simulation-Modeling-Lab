@@ -10,7 +10,8 @@ cd /d "%~dp0"
 cls
 echo ======================================================================
 echo          CSE 413: SIMULATION ^& MODELING LAB - PROJECT RUNNER
-echo                Bouncing Ball Simulator V4.0 (Final)
+echo                Bouncing Ball Simulation (V4.0 Final)
+echo                Team: bouncing shafin
 echo ======================================================================
 echo.
 echo   [1] Launch Live 2D Visual Animation (Recommended)

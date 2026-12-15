@@ -1,0 +1,5 @@
+{
+  "n_patients": 10000,
+  "wall_sec": 2.061,
+  "within_60s": true
+}

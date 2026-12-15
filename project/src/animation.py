@@ -50,7 +50,7 @@ def run_live_animation(height: float = 10.0, restitution: float = 0.75, dt: floa
         frame_indices.append(len(times) - 1)
 
     fig = plt.figure(figsize=(12, 7))
-    fig.canvas.manager.set_window_title("CSE 413: Bouncing Ball Simulator V4.0 — Live Visualizer")
+    fig.canvas.manager.set_window_title("CSE 413: Bouncing Ball Simulation — Team: bouncing shafin")
 
     gs = fig.add_gridspec(2, 2, width_ratios=[1.2, 1.8], height_ratios=[1, 1])
     ax_ball = fig.add_subplot(gs[:, 0])

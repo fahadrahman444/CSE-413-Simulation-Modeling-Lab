@@ -1,4 +1,15 @@
-# Bouncing Ball Simulator (V4.0)
+# Bouncing Ball Simulation (V4.0)
+
+**Course:** CSE 413: Simulation & Modeling Lab  
+**Team Name:** bouncing shafin  
+
+### 👥 Team Members
+| No. | Member Name | Student ID |
+| :---: | :--- | :---: |
+| 1 | **Md Fahad Rahman** | 0432320005101071 |
+| 2 | **Shafayet Hossain Shafin** | 0432320005101088 |
+| 3 | **Zannatul Nayem** | 0432320005101063 |
+| 4 | **Rion Ahmed** | 0432320005101066 |
 
 A physics-based discrete-time numerical simulation of a bouncing ball using semi-implicit Euler integration, sub-timestep Time-of-Impact (TOI) collision detection, coefficient of restitution energy loss, resting contact mechanics, and decoupled rendering.
 

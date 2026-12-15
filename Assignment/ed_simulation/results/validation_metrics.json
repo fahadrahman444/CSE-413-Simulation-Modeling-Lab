@@ -1,0 +1,16 @@
+{
+  "n_test": 443,
+  "obs_wait_mean": 20.69,
+  "sim_wait_mean": 20.25,
+  "wait_rel_error_pct": 2.13,
+  "ks_wait_stat": 0.0158,
+  "ks_wait_p": 1.0,
+  "t_wait_stat": 0.1456,
+  "t_wait_p": 0.8842,
+  "obs_los_mean": 50.44,
+  "sim_los_mean": 50.0,
+  "ks_los_stat": 0.0135,
+  "ks_los_p": 1.0,
+  "t_los_stat": 0.1434,
+  "t_los_p": 0.886
+}

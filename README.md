@@ -1,7 +1,19 @@
 # CSE-413-Simulation-Modeling-Lab
 Official repository for CSE 413: Simulation &amp; Modeling Lab. Contains all lab work, class assignments, and course projects.
-Course Code: CSE 413
-Course Teacher: Audity Ghosh, Lecturer, Department of Computer Science and Engineering, University of Information Technology and Sciences (UITS)
+
+* **Course Code:** CSE 413
+* **Course Teacher:** Audity Ghosh, Lecturer, Department of Computer Science and Engineering, University of Information Technology and Sciences (UITS)
+* **Project Name:** Bouncing Ball Simulation
+* **Team Name:** bouncing shafin
+
+### 👥 Team Members
+| No. | Member Name | Student ID |
+| :---: | :--- | :---: |
+| 1 | **Md Fahad Rahman** | 0432320005101071 |
+| 2 | **Shafayet Hossain Shafin** | 0432320005101088 |
+| 3 | **Zannatul Nayem** | 0432320005101063 |
+| 4 | **Rion Ahmed** | 0432320005101066 |
+
 Welcome to the **CSE 413: Simulation & Modeling Lab** repository. This repository contains class work, lab assignments, statistical testing scripts, and project submissions for the course.
 ---
 ## 📌 Course Overview

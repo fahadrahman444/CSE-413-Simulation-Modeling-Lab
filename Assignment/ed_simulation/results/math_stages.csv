@@ -1,0 +1,5 @@
+Stage,Servers (c),Arrival (/hr),Service Mean (min),Utilization (rho),P(Wait > 0),Lq (patients),Wq (min),W_total (min)
+Registration,1,4.37,2.98,0.217,0.217,0.06,0.83,3.81
+Triage,1,4.37,4.44,0.324,0.324,0.155,2.13,6.57
+Doctor Consultation,2,4.37,13.25,0.483,0.315,0.294,4.03,17.28
+Diagnostics,2,2.01,18.48,0.309,0.146,0.066,1.96,20.44

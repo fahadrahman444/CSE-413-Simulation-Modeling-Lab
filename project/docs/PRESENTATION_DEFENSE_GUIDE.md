@@ -1,7 +1,13 @@
 # 🎓 CSE 413: Project Viva & Presentation Defense Guide
-## Bouncing Ball Simulator (V4.0 Final) — No-Slide Oral Defense
+## Bouncing Ball Simulation (V4.0 Final) — No-Slide Oral Defense
 
-> **Student:** Md. Fahad Rahman (ID: 0432320005101071, Section B1)  
+> **Project Name:** Bouncing Ball Simulation  
+> **Team Name:** bouncing shafin  
+> **Team Members:**  
+> - Md Fahad Rahman (ID: 0432320005101071)  
+> - Shafayet Hossain Shafin (ID: 0432320005101088)  
+> - Zannatul Nayem (ID: 0432320005101063)  
+> - Rion Ahmed (ID: 0432320005101066)  
 > **Course:** CSE 413 — Simulation & Modeling Lab  
 > **Instructor:** Audity Ghosh, Lecturer, Dept. of CSE, UITS  
 
@@ -9,16 +15,17 @@
 
 ## 📌 Table of Contents
 1. [The 30-Second Elevator Pitch](#1-the-30-second-elevator-pitch)
-2. [High-Level Code Map (Where Everything Lives)](#2-high-level-code-map)
-3. [Deep-Dive Code Walkthrough (How the Logic Works)](#3-deep-dive-code-walkthrough)
+2. [Team Roles & Viva Division (Who Speaks About What)](#2-team-roles--viva-division)
+3. [High-Level Code Map (Where Everything Lives)](#3-high-level-code-map)
+4. [Deep-Dive Code Walkthrough (How the Logic Works)](#4-deep-dive-code-walkthrough)
    - [A. Coordinate System & Ball Representation](#a-coordinate-system)
    - [B. Numerical Integration: Why Semi-Implicit Euler?](#b-semi-implicit-euler)
    - [C. Collision Detection: Time-of-Impact (TOI) Math](#c-time-of-impact-toi)
    - [D. Restitution, Energy Dissipation & Resting State](#d-restitution--resting-state)
    - [E. Preventing the Zeno Paradox (Event-Cap Safeguard)](#e-zeno-paradox--event-cap)
-4. [Execution Flowchart: What Happens Inside Each `step()`](#4-execution-flowchart)
-5. [Top 12 Viva / Defense Questions & Perfect Answers](#5-top-12-viva--defense-questions)
-6. [Live Demo Script (What to Show on Screen)](#6-live-demo-script)
+5. [Execution Flowchart: What Happens Inside Each `step()`](#5-execution-flowchart)
+6. [Top 12 Viva / Defense Questions & Perfect Answers](#6-top-12-viva--defense-questions)
+7. [Live Demo Script (What to Show on Screen)](#7-live-demo-script)
 
 ---
 
@@ -34,7 +41,19 @@
 
 ---
 
-## 2. High-Level Code Map
+## 2. Team Roles & Viva Division
+*Use this division when the instructor asks each member about their individual contribution:*
+
+| Member | ID | Core Responsibility & Viva Focus Areas |
+| :--- | :---: | :--- |
+| **Md Fahad Rahman** | `0432320005101071` | **Physics Engine & Symplectic Integrator:** Upward-positive coordinate convention ($y=0$ ground, $y=r$ contact, $-g$ gravity), semi-implicit Euler formulation ($v_{t+dt}=v_t-g\,dt$, $y_{t+dt}=y_t+v_{t+dt}\,dt$), symplectic phase-space stability, and energy conservation budgeting. |
+| **Shafayet Hossain Shafin** | `0432320005101088` | **Analytical Collision & Sub-Timestep TOI Solver:** Quadratic root-finding ($0.5g t^2 - vt - (y-r) = 0$), exact Time-of-Impact ($0 \le t^* \le dt$), rebound impulse calculation ($v_{\text{rebound}} = -e \cdot v_{\text{impact}}$), and collision event logging. |
+| **Zannatul Nayem** | `0432320005101063` | **Resting Contact Mechanics & Zeno Resolution:** Settling velocity threshold ($0.08\text{ m/s}$), zero-velocity position clamping ($y=r, v=0$), residual kinetic energy dissipation accounting, and loop event-cap safeguard against infinite chatter. |
+| **Rion Ahmed** | `0432320005101066` | **Verification Test Suite, Benchmarks & Decoupled Visualizer:** 21 automated Pytest unit tests, $O(dt)$ convergence validation, 650x real-time headless benchmark, 10 FPS vs 60 FPS physics invariance, and live 2D Matplotlib animation GUI. |
+
+---
+
+## 3. High-Level Code Map
 When the teacher asks: *"Show me your project structure and explain the responsibility of each module."*
 
 ```text
@@ -53,7 +72,7 @@ project/
 
 ---
 
-## 3. Deep-Dive Code Walkthrough
+## 4. Deep-Dive Code Walkthrough
 
 ### A. Coordinate System
 **File:** [`project/src/physics.py`](file:///D:/sim/CSE-413-Simulation-Modeling-Lab/project/src/physics.py) and [`project/src/simulator.py`](file:///D:/sim/CSE-413-Simulation-Modeling-Lab/project/src/simulator.py)

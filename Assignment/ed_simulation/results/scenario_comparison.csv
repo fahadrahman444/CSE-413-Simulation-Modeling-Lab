@@ -1,0 +1,6 @@
+Scenario,Replications,Mean Patients,Mean Wait (min),Wait 95% CI (+/-),CI Half-Width (%),P95 Wait (min),Max Wait (min),Mean LOS (min),LOS 95% CI (+/-),Triage 1 Wait,Triage 2 Wait,Triage 3 Wait,Doctor Util (%),Bed Util (%),Diag Util (%),Op Cost (BDT/hr),Wait Penalty (BDT/hr),Total Cost (BDT/hr)
+Baseline,100,1535.9,33.53,1.48,4.4,223.31,708.24,62.91,1.5,13.19,28.77,45.47,50.0,39.9,33.3,5800.0,767.0,6567.0
+30% Arrival Surge,100,2000.3,80.82,3.6,4.45,493.77,1136.39,110.27,3.62,27.3,56.48,123.44,65.0,56.8,43.6,5800.0,2406.0,8206.0
+Surge + Added Staff & Beds,100,2000.3,8.18,0.68,8.3,44.25,325.65,37.62,0.69,2.8,6.57,11.66,32.5,25.7,29.1,10820.0,244.0,11064.0
+Surge + Aggressive Aging Triage,100,2000.3,72.81,3.2,4.39,466.48,1630.89,102.26,3.22,27.13,74.93,87.75,65.1,57.3,43.7,5800.0,2168.0,7968.0
+Recommended Balanced Plan (Surge),100,2000.3,28.98,1.43,4.95,183.55,615.22,58.43,1.46,22.7,25.3,34.76,43.4,36.0,43.7,7660.0,863.0,8523.0

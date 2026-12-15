@@ -1,0 +1,4 @@
+Triage Level,Share (%),Arrival Rate (/hr),Mean Service (min),Class Util,Priority Wq (min),Priority Lq
+1,15.0,0.657,22.39,0.123,2.1,0.023
+2,39.4,1.724,15.12,0.217,3.18,0.091
+3,45.6,1.992,8.61,0.143,5.4,0.179

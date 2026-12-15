@@ -1,5 +1,17 @@
 # BOUNCING BALL SIMULATOR — V4.0 FINAL CONSOLIDATED SPECIFICATION
 
+**Course:** CSE 413: Simulation & Modeling Lab  
+**Project Name:** Bouncing Ball Simulation  
+**Team Name:** bouncing shafin  
+**Team Members:**  
+- **Md Fahad Rahman** (ID: 0432320005101071)  
+- **Shafayet Hossain Shafin** (ID: 0432320005101088)  
+- **Zannatul Nayem** (ID: 0432320005101063)  
+- **Rion Ahmed** (ID: 0432320005101066)  
+**Instructor:** Audity Ghosh, Lecturer, Dept. of CSE, UITS  
+
+---
+
 ## 1. Coordinate System Correction
 Use an upward-positive vertical coordinate system throughout the application:
 - Ground level: $y = 0$
