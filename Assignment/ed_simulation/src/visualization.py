@@ -262,3 +262,90 @@ def plot_scenario_comparison(scen_df: pd.DataFrame, out_path: str) -> None:
     fig.tight_layout()
     fig.savefig(out_path)
     plt.close(fig)
+
+
+def plot_architecture_diagram(out_path: str) -> None:
+    """Create a clean system architecture block diagram for the ED simulation pipeline."""
+    fig, ax = plt.subplots(figsize=(10.5, 4.0))
+    ax.set_xlim(0, 10.5)
+    ax.set_ylim(0, 4.0)
+    ax.axis("off")
+
+    def block(x, y, w, h, title, sub, fill="#F3F4F6", edge="#000000"):
+        rect = mpatches.FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.07,rounding_size=0.10",
+            facecolor=fill, edgecolor=edge, linewidth=1.4,
+        )
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h * 0.68, title, ha="center", va="center",
+                fontsize=9.0, fontweight="bold", color="#000000")
+        ax.text(x + w / 2, y + h * 0.28, sub, ha="center", va="center",
+                fontsize=7.6, color="#222222")
+
+    def arrow(x1, y1, x2, y2, label=""):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle="-|>", lw=1.4, color="#000000"))
+        if label:
+            ax.text((x1 + x2) / 2, (y1 + y2) / 2 + 0.12, label,
+                    ha="center", va="bottom", fontsize=7.2, fontweight="bold")
+
+    # Top row: Data & Modeling Pipeline
+    block(0.25, 2.35, 2.15, 1.15, "1. NHPP Data Generator",
+          "data_generator.py\nLewis-Shedler Thinning\nn = 1,488 (Seed 1071)", fill="#FFFFFF")
+    block(2.90, 2.35, 2.20, 1.15, "2. Distribution Fitting",
+          "analysis.py (Train Split)\nMLE + K-S & Chi-Square\nGamma / Lognormal / Weibull", fill="#F2F2F2")
+    block(5.60, 2.35, 2.15, 1.15, "3. Analytical Queueing",
+          "math_model.py\nM/M/c Erlang-C &\nCobham Priority M/G/c", fill="#F2F2F2")
+    block(8.25, 2.35, 2.00, 1.15, "4. Config & Costs",
+          "config.py\n6 Scenarios, Staff/Bed\n& BDT/hr Parameters", fill="#FFFFFF")
+
+    # Bottom row: Simulation, Validation & Decision Support
+    block(1.30, 0.45, 2.55, 1.15, "5. SimPy DES Engine",
+          "sim_engine.py\nPriorityResource + Aging\nBed-Held Diagnostics", fill="#E8E8E8")
+    block(4.35, 0.45, 2.55, 1.15, "6. Held-Out Validation",
+          "experiments.py (Days 10-13)\n2-Sample K-S & Welch t-Test\n10k-Patient Benchmark", fill="#F2F2F2")
+    block(7.40, 0.45, 2.85, 1.15, "7. Monte Carlo & Report",
+          "experiments.py / generate_pdf.py\n100 Reps, 95% CI, Cost Trade-off\n& Decision Recommendations", fill="#FFFFFF")
+
+    arrow(2.40, 2.92, 2.90, 2.92, "CSV")
+    arrow(5.10, 2.92, 5.60, 2.92, "Params")
+    arrow(7.75, 2.92, 8.25, 2.92)
+    # Downward connectors to DES engine
+    arrow(4.00, 2.35, 2.60, 1.60, "Fitted Dist.")
+    arrow(9.25, 2.35, 3.85, 1.50, "Configs")
+    # Bottom row flow
+    arrow(3.85, 1.02, 4.35, 1.02, "Traces")
+    arrow(6.90, 1.02, 7.40, 1.02, "Validated")
+
+    ax.text(5.25, 3.80, "MetroCare ED Simulation & Decision Support System Architecture",
+            ha="center", va="center", fontsize=11.0, fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=240)
+    plt.close(fig)
+
+
+def render_equation_block(
+    lines: list[str], out_path: str, width_in: float = 8.4, row_h: float = 0.42
+) -> None:
+    """Render crisp mathtext mathematical equations into a clean monochrome box."""
+    height_in = max(0.85, 0.25 + len(lines) * row_h)
+    fig, ax = plt.subplots(figsize=(width_in, height_in))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    rect = mpatches.FancyBboxPatch(
+        (0.01, 0.04), 0.98, 0.92,
+        boxstyle="round,pad=0.01,rounding_size=0.02",
+        facecolor="#F4F4F4", edgecolor="#555555", linewidth=0.9,
+    )
+    ax.add_patch(rect)
+
+    n = len(lines)
+    for idx, line in enumerate(lines):
+        y = 1.0 - (idx + 0.62) / (n + 0.24)
+        ax.text(0.035, y, line, ha="left", va="center", fontsize=10.2, color="#000000")
+
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.04)
+    plt.close(fig)

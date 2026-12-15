@@ -34,6 +34,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
+from src.visualization import plot_architecture_diagram, render_equation_block
+
 # Page geometry: A4 with strict 1.0 inch ("one scale") top and left margins
 PAGE_W, PAGE_H = A4
 MARGIN_TOP = 1.0 * inch
@@ -142,6 +144,54 @@ def build_pdf(output_pdf: str) -> None:
         val_m = json.load(f)
     with open(os.path.join(res_dir, "benchmark_10k.json"), "r", encoding="utf-8") as f:
         bench_m = json.load(f)
+
+    # Generate architecture diagram and crisp mathtext equation blocks
+    arch_img_path = os.path.join(fig_dir, "fig0_architecture_diagram.png")
+    plot_architecture_diagram(arch_img_path)
+
+    eq_dist_path = os.path.join(fig_dir, "eq_dist_fit.png")
+    render_equation_block(
+        [
+            r"$\mathbf{NHPP\ Intensity:}\ \lambda(t) = \lambda_{\mathrm{base}}(t\ \mathrm{mod}\ 24) \cdot m_{\mathrm{day}}(\lfloor t/24 \rfloor\ \mathrm{mod}\ 7) \cdot s_{\mathrm{surge}}(t)$",
+            r"$\mathbf{Gamma\ PDF:}\ f(x; k, \theta) = \frac{x^{k-1} e^{-x/\theta}}{\Gamma(k)\,\theta^k}, \quad \mathbf{Lognormal\ PDF:}\ f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(\ln x - \mu)^2}{2\sigma^2}\right)$",
+            r"$\mathbf{Weibull\ PDF:}\ f(x; k, \lambda) = \frac{k}{\lambda}\left(\frac{x}{\lambda}\right)^{k-1} e^{-(x/\lambda)^k}, \quad x > 0$",
+            r"$\mathbf{Goodness\mathrm{-}of\mathrm{-}Fit:}\ D_n = \sup_x |F_n(x) - F(x)| \quad (\mathrm{K\mathrm{-}S}), \qquad \chi^2 = \sum_{i=1}^{B} \frac{(O_i - E_i)^2}{E_i}$",
+        ],
+        eq_dist_path,
+        row_h=0.45,
+    )
+
+    eq_queue_path = os.path.join(fig_dir, "eq_queueing.png")
+    render_equation_block(
+        [
+            r"$\mathbf{Utilization\ and\ Offered\ Load:}\ \rho = \frac{\lambda}{c\,\mu} < 1, \quad a = \frac{\lambda}{\mu}$",
+            r"$\mathbf{Erlang\mathrm{-}C\ Idle\ Prob.:}\ P_0 = \left[\sum_{k=0}^{c-1}\frac{a^k}{k!} + \frac{a^c}{c!(1-\rho)}\right]^{-1}, \quad P_{\mathrm{wait}} = \frac{a^c}{c!(1-\rho)} P_0$",
+            r"$\mathbf{Queue\ Metrics\ and\ Little's\ Law:}\ L_q = P_{\mathrm{wait}}\frac{\rho}{1-\rho}, \quad W_q = \frac{L_q}{\lambda}, \quad W = W_q + \frac{1}{\mu}, \quad L = \lambda W$",
+            r"$\mathbf{Cobham\ Priority\ Scaling\ (Class\ }k \in \{1,2,3\}\mathbf{):}\ W_{q,k} \propto \frac{1}{(1-\sigma_{k-1})(1-\sigma_k)}, \quad \sigma_k = \sum_{j \leq k}\rho_j$",
+        ],
+        eq_queue_path,
+        row_h=0.46,
+    )
+
+    eq_val_path = os.path.join(fig_dir, "eq_validation.png")
+    render_equation_block(
+        [
+            r"$\mathbf{Two\mathrm{-}Sample\ K\mathrm{-}S:}\ D_{n,m} = \sup_x |F_{\mathrm{obs},n}(x) - F_{\mathrm{sim},m}(x)|, \quad \mathbf{Rel.\ Error:}\ \varepsilon = \frac{|\bar{W}_{\mathrm{sim}} - \bar{W}_{\mathrm{obs}}|}{\bar{W}_{\mathrm{obs}}} \times 100\%$",
+            r"$\mathbf{Welch\ }t\mathbf{\mathrm{-}Statistic:}\ t = \frac{\bar{W}_{\mathrm{obs}} - \bar{W}_{\mathrm{sim}}}{\sqrt{s_{\mathrm{obs}}^2/n + s_{\mathrm{sim}}^2/m}}$",
+        ],
+        eq_val_path,
+        row_h=0.46,
+    )
+
+    eq_cost_path = os.path.join(fig_dir, "eq_cost_ci.png")
+    render_equation_block(
+        [
+            r"$\mathbf{95\%\ Confidence\ Interval\ (n=100):}\ \bar{x} \pm t_{0.025,\,n-1}\frac{s}{\sqrt{n}}, \quad \mathrm{Half\mathrm{-}Width\%} = \frac{\mathrm{HW}}{\bar{x}} \times 100\% < 10\%$",
+            r"$\mathbf{Total\ Hourly\ Cost\ (BDT/hr):}\ C_{\mathrm{total}} = \sum_{r} (N_r \cdot C_r) + \lambda_{\mathrm{hr}} \cdot \frac{\bar{W}_{\mathrm{wait}}}{60} \cdot 300$",
+        ],
+        eq_cost_path,
+        row_h=0.46,
+    )
 
     styles = getSampleStyleSheet()
     s_uni = ParagraphStyle(
@@ -323,6 +373,25 @@ def build_pdf(output_pdf: str) -> None:
     for a in assumptions:
         story.append(Paragraph(f"• {a}", s_bullet))
 
+    story.append(Paragraph("1.2 System Architecture &amp; Modeling Pipeline", s_h2))
+    story.append(
+        Paragraph(
+            "The software architecture separates data synthesis, statistical distribution fitting, analytical queueing, "
+            "discrete-event simulation, and Monte Carlo experimentation into modular Python components "
+            "(Figure 1). Parameter estimation is strictly isolated to the 10-day training split, while Days 10–13 "
+            "are reserved for out-of-sample validation before running 100-replication policy experiments.",
+            s_body,
+        )
+    )
+    story.append(
+        KeepTogether(
+            [
+                Image(arch_img_path, width=CONTENT_W, height=CONTENT_W * 0.38),
+                Paragraph("Figure 1: End-to-end MetroCare ED simulation and decision-support system architecture.", s_caption),
+            ]
+        )
+    )
+
     # ==================== SECTION 2 ====================
     story.append(Paragraph("2. Patient Data Analysis (FR-01)", s_h1))
     story.append(
@@ -357,12 +426,11 @@ def build_pdf(output_pdf: str) -> None:
         )
     )
     story.append(
-        Paragraph(
-            "<b>Goodness-of-Fit &amp; PDF Formulations:</b><br/>"
-            "  Gamma PDF:     f(x; k, theta) = [x^(k-1) * exp(-x/theta)] / [Gamma(k) * theta^k]<br/>"
-            "  Lognormal PDF: f(x; mu, sigma) = [1 / (x * sigma * sqrt(2*pi))] * exp(-(ln(x)-mu)^2 / (2*sigma^2))<br/>"
-            "  K-S Stat:      D_n = sup_x |F_n(x) - F(x)|    |    Chi-Square: X^2 = sum_i [(O_i - E_i)^2 / E_i]",
-            s_eq,
+        KeepTogether(
+            [
+                Image(eq_dist_path, width=CONTENT_W, height=CONTENT_W * 0.24),
+                Spacer(1, 0.06 * inch),
+            ]
         )
     )
     # Show best-fit + exponential comparison rows (compact table)
@@ -377,7 +445,7 @@ def build_pdf(output_pdf: str) -> None:
     )
     story.append(Spacer(1, 0.12 * inch))
     story.append(Image(os.path.join(fig_dir, "fig2_distributions_fit.png"), width=CONTENT_W, height=CONTENT_W * 0.68))
-    story.append(Paragraph("Figure 1: Hourly Dhaka ED arrival profile (normal vs. surge) and fitted service distributions.", s_caption))
+    story.append(Paragraph("Figure 2: Hourly Dhaka ED arrival profile (normal vs. surge) and fitted service distributions.", s_caption))
 
     # ==================== SECTION 4 ====================
     story.append(Paragraph("4. Mathematical Queueing Model (FR-03)", s_h1))
@@ -391,14 +459,11 @@ def build_pdf(output_pdf: str) -> None:
         )
     )
     story.append(
-        Paragraph(
-            "<b>Analytical Queueing Equations (M/M/c Erlang-C &amp; Cobham Priority):</b><br/>"
-            "  Utilization: rho = lambda / (c * mu) &lt; 1,   Offered Load: a = lambda / mu<br/>"
-            "  P_0 = [ sum_{k=0}^{c-1} (a^k / k!) + (a^c / (c! * (1 - rho))) ]^(-1)<br/>"
-            "  P_wait = [a^c / (c! * (1 - rho))] * P_0   |   L_q = P_wait * rho / (1 - rho)<br/>"
-            "  W_q = L_q / lambda   |   W = W_q + 1/mu   |   Little's Law: L = lambda * W<br/>"
-            "  Priority Scaling (Class k in {1,2,3}): W_q,k propto 1 / [(1 - sigma_{k-1})(1 - sigma_k)], sigma_k = sum_{j<=k} rho_j",
-            s_eq,
+        KeepTogether(
+            [
+                Image(eq_queue_path, width=CONTENT_W, height=CONTENT_W * 0.25),
+                Spacer(1, 0.06 * inch),
+            ]
         )
     )
     ms_headers = [
@@ -449,18 +514,30 @@ def build_pdf(output_pdf: str) -> None:
     )
     story.append(
         Paragraph(
-            "<b>Pseudocode — Lewis-Shedler NHPP Thinning &amp; Sub-Tier Priority Aging:</b><br/>"
-            "  1. Initialize t = 0, lambda_max = max_t lambda(t) * surge_mult<br/>"
-            "  2. While t &lt; T_end: draw u1, u2 ~ U(0,1); t &lt;- t - ln(u1)/lambda_max<br/>"
-            "     If u2 &lt;= lambda(t)/lambda_max: emit patient arrival with triage k in {1,2,3}<br/>"
-            "  3. On PriorityResource(k): if k == 1, request(1.0) immediately<br/>"
-            "     Else wait up to threshold_k: if not served, cancel() and re-request(sub_tier &gt; 1.0)",
+            "<b>Pseudocode — Lewis-Shedler NHPP Thinning, Patient Lifecycle &amp; Anti-Starvation Aging:</b><br/>"
+            "  <b>Algorithm 1 (NHPP Arrival Thinning):</b><br/>"
+            "    1. Set t &lt;- 0, lambda_max &lt;- max_t [lambda_base(t) * m_day(t) * 2.5]<br/>"
+            "    2. While t &lt; T_end: draw u1, u2 ~ U(0,1); t &lt;- t - ln(u1)/lambda_max<br/>"
+            "       If u2 &lt;= lambda(t)/lambda_max: emit patient arrival with triage k in {1,2,3}<br/>"
+            "  <b>Algorithm 2 (Patient Flow &amp; Sub-Tier Aging):</b><br/>"
+            "    3. Acquire Registration (FIFO) and Triage Nurse (FIFO)<br/>"
+            "    4. Request ED Bed via PriorityResource(k): if k == 1, request(1.0) immediately;<br/>"
+            "       Else wait up to threshold_k; if unserved, cancel() and re-request(sub_tier &gt; 1.0)<br/>"
+            "    5. Hold ED Bed while requesting Doctor (Priority+Aging) and optional Diagnostics<br/>"
+            "    6. Release ED Bed upon completion and record wait, LOS, and resource busy times",
             s_code,
         )
     )
     story.append(
         Paragraph(
-            "<b>Core Python Implementation (src/sim_engine.py):</b><br/>"
+            "<b>Core Python Implementation — NHPP Thinning (src/data_generator.py) &amp; Aging (src/sim_engine.py):</b><br/>"
+            "def generate_nhpp_arrivals(total_days=14, seed=1071):<br/>"
+            "&nbsp;&nbsp;&nbsp;&nbsp;rng = np.random.default_rng(seed); max_rate = max(HOURLY_ARRIVAL_RATES) * max(DAY_MULTIPLIERS) * 2.5<br/>"
+            "&nbsp;&nbsp;&nbsp;&nbsp;t, arrivals = 0.0, []<br/>"
+            "&nbsp;&nbsp;&nbsp;&nbsp;while t &lt; total_days * 24.0:<br/>"
+            "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t += -np.log(rng.random()) / max_rate<br/>"
+            "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lam_t, is_surge = get_arrival_rate(t)<br/>"
+            "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if t &lt; total_days * 24.0 and rng.random() &lt;= lam_t / max_rate: arrivals.append((t * 60.0, is_surge))<br/><br/>"
             "def _request_with_aging(env, resource, base_priority, aging_thresholds):<br/>"
             "&nbsp;&nbsp;&nbsp;&nbsp;if aging_thresholds is None or base_priority == 1:<br/>"
             "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;req = resource.request(priority=float(base_priority)); yield req; return req<br/>"
@@ -474,8 +551,14 @@ def build_pdf(output_pdf: str) -> None:
             s_code,
         )
     )
-    story.append(Image(os.path.join(fig_dir, "fig1_workflow_diagram.png"), width=CONTENT_W, height=CONTENT_W * 0.41))
-    story.append(Paragraph("Figure 2: MetroCare ED patient flow, resource capacities, and anti-starvation aging logic.", s_caption))
+    story.append(
+        KeepTogether(
+            [
+                Image(os.path.join(fig_dir, "fig1_workflow_diagram.png"), width=CONTENT_W, height=CONTENT_W * 0.41),
+                Paragraph("Figure 3: MetroCare ED patient flow, resource capacities, and anti-starvation aging logic.", s_caption),
+            ]
+        )
+    )
 
     # ==================== SECTION 6 ====================
     story.append(Paragraph("6. Verification, Validation &amp; Performance Benchmark (FR-06, NFR-01, NFR-03)", s_h1))
@@ -491,8 +574,16 @@ def build_pdf(output_pdf: str) -> None:
             s_body,
         )
     )
+    story.append(
+        KeepTogether(
+            [
+                Image(eq_val_path, width=CONTENT_W, height=CONTENT_W * 0.14),
+                Spacer(1, 0.06 * inch),
+            ]
+        )
+    )
     story.append(Image(os.path.join(fig_dir, "fig3_validation_queues.png"), width=CONTENT_W, height=CONTENT_W * 0.39))
-    story.append(Paragraph("Figure 3: Held-out validation ECDF (left) and 14-day ED bed/doctor queue dynamics (right).", s_caption))
+    story.append(Paragraph("Figure 4: Held-out validation ECDF (left) and 14-day ED bed/doctor queue dynamics (right).", s_caption))
 
     # ==================== SECTION 7 ====================
     story.append(Paragraph("7. Monte Carlo Experiments &amp; Scenario Analysis (FR-05, FR-07, NFR-02)", s_h1))
@@ -505,11 +596,11 @@ def build_pdf(output_pdf: str) -> None:
         )
     )
     story.append(
-        Paragraph(
-            "<b>Confidence Interval &amp; Economic Objective Formulations:</b><br/>"
-            "  95% CI: x_bar +/- t_{0.025, n-1} * (s / sqrt(n)),   n = 100 replications<br/>"
-            "  Total Cost (BDT/hr) = sum_r (N_r * Cost_r) + (lambda_hr * (W_mean / 60) * 300 BDT/pt-hr)",
-            s_eq,
+        KeepTogether(
+            [
+                Image(eq_cost_path, width=CONTENT_W, height=CONTENT_W * 0.14),
+                Spacer(1, 0.06 * inch),
+            ]
         )
     )
     # Compact scenario table
@@ -536,7 +627,7 @@ def build_pdf(output_pdf: str) -> None:
         KeepTogether(
             [
                 Image(os.path.join(fig_dir, "fig4_scenario_comparison.png"), width=CONTENT_W, height=CONTENT_W * 0.40),
-                Paragraph("Figure 4: Triage-level waiting times and operating vs. waiting cost trade-offs across scenarios.", s_caption),
+                Paragraph("Figure 5: Triage-level waiting times and operating vs. waiting cost trade-offs across scenarios.", s_caption),
             ]
         )
     )
