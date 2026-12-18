@@ -20,6 +20,7 @@ echo   [3] Run All Parameter Sweep Experiments ^& Generate CSVs
 echo   [4] Run Full Test Suite (21 Pytest Verification Tests)
 echo   [5] Open Technical Report ^& Validation Plot
 echo   [6] Open Generated Results Folder
+echo   [7] Generate ^& Open Project Report PDF
 echo   [0] Exit
 echo.
 echo ======================================================================
@@ -32,6 +33,7 @@ if "%choice%"=="3" goto EXPERIMENTS
 if "%choice%"=="4" goto TESTS
 if "%choice%"=="5" goto REPORT
 if "%choice%"=="6" goto OPEN_FOLDER
+if "%choice%"=="7" goto PDF_REPORT
 if "%choice%"=="0" goto EXIT
 
 echo Invalid option. Please try again.
@@ -87,6 +89,15 @@ goto MENU
 
 :OPEN_FOLDER
 explorer "project\results"
+goto MENU
+
+:PDF_REPORT
+cls
+echo Generating and opening Project Report PDF...
+echo.
+python -m project.src.generate_report_pdf
+start "" "project\reports\Bouncing_Shafin_Project_Report.pdf"
+pause
 goto MENU
 
 :EXIT

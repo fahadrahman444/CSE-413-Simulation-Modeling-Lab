@@ -26,7 +26,8 @@ project/
 │   ├── simulator.py        # Simulation engine, state management, energy accounting
 │   ├── experiments.py      # Automated parameter sweep experiments
 │   ├── visualization.py    # Matplotlib plots, figures, and validation graphs
-│   └── animation.py        # Live interactive 2D GUI visualizer
+│   ├── animation.py        # Live interactive 2D GUI visualizer
+│   └── generate_report_pdf.py # Generates Bouncing_Shafin_Project_Report.pdf
 ├── tests/
 │   ├── __init__.py
 │   ├── test_coordinates_and_euler.py # Upward-positive convention & Euler step
@@ -40,8 +41,9 @@ project/
 │   └── test_benchmark.py             # 30-second simulation performance benchmark
 ├── results/                # Output datasets (simulation_data.csv & experiment CSVs)
 ├── reports/
+│   ├── Bouncing_Shafin_Project_Report.pdf # Official UITS course project report
 │   ├── TECHNICAL_REPORT.md # Full technical report with theory, equations, & validation
-│   └── figures/            # Output graphs (validation.png, etc.)
+│   └── figures/            # Output graphs (validation.png, simulation_output_snapshot.png)
 └── docs/
     ├── PRESENTATION_DEFENSE_GUIDE.md # Oral defense & viva examination guide
     └── SPECIFICATION_V4.md           # Consolidated V4.0 Project Specification
@@ -91,9 +93,17 @@ python -m project.src.visualization
 Generated figure:
 - `reports/figures/validation.png`
 
+### 5. Generate Course Project Report PDF
+```bash
+python -m project.src.generate_report_pdf
+```
+Generated report:
+- `reports/Bouncing_Shafin_Project_Report.pdf`
+
 ---
 
 ## 📖 Documentation
+* Course Project Report PDF: [reports/Bouncing_Shafin_Project_Report.pdf](reports/Bouncing_Shafin_Project_Report.pdf)
 * Presentation & Viva Defense Guide: [docs/PRESENTATION_DEFENSE_GUIDE.md](docs/PRESENTATION_DEFENSE_GUIDE.md)
 * Technical Report: [reports/TECHNICAL_REPORT.md](reports/TECHNICAL_REPORT.md)
 * Consolidated V4.0 Specification: [docs/SPECIFICATION_V4.md](docs/SPECIFICATION_V4.md)

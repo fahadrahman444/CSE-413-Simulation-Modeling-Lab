@@ -104,6 +104,7 @@ A physically accurate discrete-time bouncing ball simulator implementing:
 * **One-Click Windows Launcher**: Double-click [run.bat](run.bat) to launch the live 2D GUI, run simulations, or execute tests.
 
 ### 📚 Documentation & Guides
+* **Course Project Report (PDF):** [Bouncing_Shafin_Project_Report.pdf](project/reports/Bouncing_Shafin_Project_Report.pdf)
 * **Oral Defense & Viva Guide:** [PRESENTATION_DEFENSE_GUIDE.md](project/docs/PRESENTATION_DEFENSE_GUIDE.md)
 * **Technical Report:** [TECHNICAL_REPORT.md](project/reports/TECHNICAL_REPORT.md)
 * **Validation Plot:** [validation.png](project/reports/figures/validation.png)

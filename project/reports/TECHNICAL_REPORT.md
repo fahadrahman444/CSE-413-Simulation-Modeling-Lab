@@ -143,3 +143,11 @@ The parameter sweep runs generated the following dataset CSVs:
 2. `results/experiment_restitution.csv`: Sweep of $e \in [0.1, 1.0]$. For $e = 1.0$, status is correctly recorded as `"Did not settle"` with settling time `">30 seconds"`.
 3. `results/experiment_height.csv`: Sweep of initial drop heights $h_0 \in [1.0, 20.0]\text{ m}$.
 4. `results/experiment_dt_sensitivity.csv`: Error analysis demonstrating that maximum energy drift scales directly with timestep $dt$, verifying numerical convergence.
+
+---
+
+## 6. Course Project Report PDF
+The formatted UITS course project report (cover page, objectives, theory, pseudocode, code summary, output screenshot, and repository link) is available at [Bouncing_Shafin_Project_Report.pdf](Bouncing_Shafin_Project_Report.pdf) and can be regenerated with:
+```bash
+python -m project.src.generate_report_pdf
+```
